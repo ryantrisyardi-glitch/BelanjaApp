@@ -127,6 +127,17 @@ input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(29,158,
 .badge.over{background:var(--rdl);color:var(--rd)}
 /* HISTORY */
 .hist-item{padding:12px 14px;border-bottom:1px solid var(--bdr)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;font-size:12px;margin-bottom:10px}
+.crumb{color:var(--g);font-weight:600;cursor:pointer;padding:3px 7px;border-radius:99px;background:var(--gl)}
+.crumb.cur{background:none;color:var(--tx);cursor:default}
+.crumb-sep{color:var(--ht)}
+.sum-row.clk{cursor:pointer;padding:9px 6px;margin:0 -6px;border-radius:8px;transition:background .2s}
+.sum-row.clk:active,.sum-row.clk:hover{background:var(--gl)}
+.sum-row.clk span:last-child{white-space:nowrap}
+.sum-pick{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--bdr);cursor:pointer;font-size:14px;color:var(--tx)}
+.sum-pick input{width:18px;height:18px;flex:none}
+.sum-pick small{display:block;color:var(--mt);font-size:12px}
+#cat-emoji-picker{max-height:200px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;padding:2px}
 .hist-item:last-child{border-bottom:none}
 .hist-date{font-size:11px;color:var(--ht);margin-bottom:2px}
 .hist-detail{font-size:12px;color:var(--mt);margin-top:2px}
@@ -164,18 +175,65 @@ input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(29,158,
 .bc-prev-row:active{opacity:.7}
 .bc-prev-date{font-size:11px;color:var(--ht)}
 .bc-prev-detail{font-size:13px;margin-top:2px}
+
+/* ===== TAMPILAN BARU: Modern Playful Corporate ===== */
+.pc-hd{display:none}
+body.pc{--g:#7541C8;--gd:#5B2FA6;--gl:#F1E8FC;--am:#C9772B;--aml:#FFF0E3;--rd:#C73E5A;--rdl:#FDE8EE;--bg:#F8F0FC;--card:#fff;--bdr:#EADCF6;--tx:#293247;--mt:#77758B;--ht:#A9A6BC;--r:22px;--rs:14px;--shadow:0 8px 30px rgba(110,63,170,.08);--hdh:calc(62px + env(safe-area-inset-top));font-family:'Plus Jakarta Sans',Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body.pc::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 50vh at 8% 6%,rgba(214,77,154,.14),transparent 70%),radial-gradient(55vw 55vh at 96% 90%,rgba(244,124,88,.16),transparent 70%),radial-gradient(50vw 40vh at 80% 8%,rgba(117,65,200,.12),transparent 70%),linear-gradient(160deg,#F8F0FC 0%,#FCEAF4 52%,#FFF4EC 100%)}
+body.pc::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-14 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M8 46L88 10 64 86 46 56z'/%3E%3Cpath d='M46 56L88 10'/%3E%3Cpath d='M46 56l-2 18 12-10'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(8 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='8' y='22' width='80' height='54' rx='10'/%3E%3Cpath d='M8 28l40 28 40-28'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-6 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='22' y='8' width='58' height='80' rx='8'/%3E%3Cpath d='M12 22h14M12 38h14M12 54h14M12 70h14'/%3E%3Cpath d='M42 30h28M42 44h28M42 58h18'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(6 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cellipse cx='48' cy='22' rx='30' ry='11'/%3E%3Cpath d='M18 22v52c0 6 13 11 30 11s30-5 30-11V22'/%3E%3Cpath d='M18 48c0 6 13 11 30 11s30-5 30-11'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M4 56c14-30 22 30 36 0s22 30 36 0 10-14 14-10'/%3E%3Cpath d='M4 74c14-30 22 30 36 0s22 30 36 0'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(10 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M24 8h34l16 16v62a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z'/%3E%3Cpath d='M58 8v16h16'/%3E%3Cpath d='M30 44h36M30 56h36M30 68h22'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-8 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='14' y='10' width='68' height='76' rx='10'/%3E%3Cpath d='M26 32l6 6 10-12M26 56l6 6 10-12'/%3E%3Cpath d='M52 34h22M52 58h22'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='38'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(12 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 82L38 26l28 56z'/%3E%3Crect x='52' y='8' width='32' height='32' rx='6' transform='rotate(14 68 24)'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-10 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M8 14h14l10 46h42l8-32H26'/%3E%3Ccircle cx='38' cy='76' r='6'/%3E%3Ccircle cx='68' cy='76' r='6'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='18' cy='18' r='4'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='78' cy='18' r='4'/%3E%3Ccircle cx='18' cy='48' r='4'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='78' cy='48' r='4'/%3E%3Ccircle cx='18' cy='78' r='4'/%3E%3Ccircle cx='48' cy='78' r='4'/%3E%3Ccircle cx='78' cy='78' r='4'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(10 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 8l34 20v40L48 88 14 68V28z'/%3E%3Cpath d='M48 30l16 9v18l-16 9-16-9V39z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-8 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 48V12h36l40 40-34 34z'/%3E%3Ccircle cx='28' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(6 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 16h76v50H46L26 84V66H10z'/%3E%3Cpath d='M26 34h44M26 48h28'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 86h76'/%3E%3Crect x='18' y='52' width='14' height='34' rx='3'/%3E%3Crect x='41' y='34' width='14' height='52' rx='3'/%3E%3Crect x='64' y='14' width='14' height='72' rx='3'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='18' cy='18' r='4'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='78' cy='18' r='4'/%3E%3Ccircle cx='18' cy='48' r='4'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='78' cy='48' r='4'/%3E%3Ccircle cx='18' cy='78' r='4'/%3E%3Ccircle cx='48' cy='78' r='4'/%3E%3Ccircle cx='78' cy='78' r='4'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(12 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M16 32h64l-6 52H22z'/%3E%3Cpath d='M34 32c0-14 6-22 14-22s14 8 14 22'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(18 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M8 46L88 10 64 86 46 56z'/%3E%3Cpath d='M46 56L88 10'/%3E%3Cpath d='M46 56l-2 18 12-10'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-8 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='36'/%3E%3Cpath d='M48 48V12M48 48l30 20'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='38'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:1% 5%,3% 22%,0% 38%,5% 54%,1% 68%,0% 84%,6% 97%,99% 4%,98% 20%,100% 36%,98% 52%,99% 68%,95% 84%,97% 98%,26% 0%,50% 1%,72% 0%,88% 1%,18% 100%,40% 99%,60% 100%,82% 100%,10% 100%,14% 31%,90% 44%,8% 62%,92% 70%;
+  background-size:76px 76px,64px 64px,72px 72px,40px 40px,70px 70px,92px 92px,30px 30px,68px 68px,72px 72px,60px 60px,74px 74px,66px 66px,42px 42px,52px 52px,62px 62px,32px 32px,54px 54px,56px 56px,66px 66px,54px 54px,62px 62px,58px 58px,50px 50px,30px 30px,26px 26px,34px 34px,28px 28px;
+  background-repeat:no-repeat}
+body.pc .pc-hd{display:flex;position:sticky;top:0;z-index:110;height:var(--hdh);padding:env(safe-area-inset-top) 16px 0;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%);color:#fff;border-radius:0 0 24px 24px;box-shadow:0 10px 28px rgba(117,65,200,.25)}
+body.pc .pc-brand{display:flex;align-items:center;gap:10px;min-width:0}
+body.pc .pc-logo{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:7px}
+body.pc .pc-brand b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px;line-height:1.15}
+body.pc .pc-brand small{display:block;font-size:11px;opacity:.85}
+body.pc .pc-st{font-size:11px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);white-space:nowrap}
+body.pc .nav{top:var(--hdh);max-width:480px;margin:10px auto 0;width:calc(100% - 24px);padding:4px;border:1px solid var(--bdr);border-radius:20px;box-shadow:var(--shadow);background:rgba(255,255,255,.96)}
+body.pc .nav-btn{border-bottom:0;border-radius:16px;padding:8px 2px;transition:background .25s,color .25s}
+body.pc .nav-btn.act{background:linear-gradient(100deg,#7541C8,#D64D9A);color:#fff}
+body.pc .card,body.pc .sum-strip{border:1px solid var(--bdr);border-radius:24px;transition:transform .25s,box-shadow .25s}
+body.pc .sec-title{color:#7541C8;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+body.pc .btn{border-radius:14px;transition:background .25s,transform .25s,box-shadow .25s}
+body.pc .btn.pri{background:linear-gradient(100deg,#7541C8 0%,#D64D9A 62%,#F47C58 100%);border:0;color:#fff;box-shadow:0 8px 20px rgba(214,77,154,.28)}
+body.pc .btn.sec{background:#fff;border-color:#E4D3F5;color:#7541C8}
+body.pc .modal{border-radius:26px 26px 0 0}
+body.pc .cfm-box{border-radius:24px}
+body.pc input[type=text],body.pc input[type=number],body.pc select{border-radius:14px;border-color:#E4D3F5}
+@media(hover:hover){body.pc .card:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(110,63,170,.13)}body.pc .btn:hover{transform:translateY(-1px)}}
+@media(min-width:900px){
+  body.pc .nav{position:fixed;left:16px;top:calc(var(--hdh) + 16px);bottom:16px;width:236px;max-width:none;margin:0;flex-direction:column;align-items:stretch;gap:6px;padding:14px 10px;border-radius:28px;background:linear-gradient(180deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%);border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(117,65,200,.28);overflow-y:auto}
+  body.pc .nav-btn br{display:none}
+  body.pc .nav-btn .ni{font-size:18px}
+  body.pc .nav-btn{flex:none;display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:12px 14px}
+  body.pc .nav-btn:hover{background:rgba(255,255,255,.26)}
+  body.pc .nav-btn.act{background:#fff;color:#7541C8;border-color:#fff;box-shadow:0 6px 18px rgba(60,20,120,.22)}
+  body.pc .page{position:relative;left:126px}
+}
 </style>
 </head>
 <body>
+<script>document.body.classList.toggle('pc',localStorage.getItem('bl_pc')!=='0');</script>
+
+<!-- HEADER BARU (hanya tampil pada tampilan Playful Corporate) -->
+<header class="pc-hd" id="pc-hd">
+  <div class="pc-brand">
+    <svg class="pc-logo" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7l5 22h22l4-16H14"/><circle cx="20" cy="39" r="3"/><circle cx="34" cy="39" r="3"/></svg>
+    <div><b>Tracker Belanja</b><small>Belanja keluarga yang rapi</small></div>
+  </div>
+  <span class="pc-st" id="pc-st">● Online</span>
+</header>
 
 <!-- NAV -->
 <div class="nav">
-  <button class="nav-btn act" id="navbtn-belanja" onclick="goPage('belanja')">🛒<br>Belanja</button>
-  <button class="nav-btn" id="navbtn-ringkasan" onclick="goPage('ringkasan')">📊<br>Ringkasan</button>
-  <button class="nav-btn" id="navbtn-analisa" onclick="goPage('analisa')">📈<br>Analisa</button>
-  <button class="nav-btn" id="navbtn-history" onclick="goPage('history')">🕓<br>Riwayat</button>
-  <button class="nav-btn" id="navbtn-settings" onclick="goPage('settings')">⚙️<br>Setelan</button>
-  <button class="nav-btn" id="navbtn-keuangan" onclick="location.href=kkUrl()">💰<br>Keuangan</button>
+  <button class="nav-btn act" id="navbtn-belanja" onclick="goPage('belanja')"><span class="ni">🛒</span><br><span class="nl">Belanja</span></button>
+  <button class="nav-btn" id="navbtn-ringkasan" onclick="goPage('ringkasan')"><span class="ni">📊</span><br><span class="nl">Ringkasan</span></button>
+  <button class="nav-btn" id="navbtn-analisa" onclick="goPage('analisa')"><span class="ni">📈</span><br><span class="nl">Analisa</span></button>
+  <button class="nav-btn" id="navbtn-history" onclick="goPage('history')"><span class="ni">🕓</span><br><span class="nl">Riwayat</span></button>
+  <button class="nav-btn" id="navbtn-settings" onclick="goPage('settings')"><span class="ni">⚙️</span><br><span class="nl">Setelan</span></button>
+  <button class="nav-btn" id="navbtn-keuangan" onclick="location.href=kkUrl()"><span class="ni">💰</span><br><span class="nl">Keuangan</span></button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -340,23 +398,19 @@ input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(29,158,
 
 <!-- ===== PAGE: RINGKASAN ===== -->
 <div class="page" id="page-ringkasan">
-  <div class="sum-strip">
-    <div class="sum-row"><span style="color:var(--mt)">Total item</span><span id="s-count">0</span></div>
-    <div class="sum-row"><span style="color:var(--mt)">Total barang</span><span id="s-qty">0</span></div>
-    <div class="sum-row sum-total"><span>Total Belanja</span><span id="s-total">Rp 0</span></div>
-    <div id="s-nota-row" class="sum-row" style="display:none"><span style="color:var(--mt)">Total nota</span><span id="s-nota">Rp 0</span></div>
-    <div id="s-diff-row" class="sum-row" style="display:none"><span style="color:var(--mt)">Selisih</span><span id="s-diff"></span></div>
-    <div id="s-sisa-row" class="sum-row" style="display:none"><span style="color:var(--mt)">Sisa anggaran</span><span id="s-sisa"></span></div>
-  </div>
-
-  <div id="member-sum-section" style="display:none;margin-bottom:12px"></div>
-  <div id="cat-sum-section" style="display:none;margin-bottom:12px"></div>
+  <div id="rs-hist"></div>
 
   <button class="btn sec" onclick="openNotaModal()" style="margin-bottom:12px">🧾 Catat Harga Nota</button>
 
   <div class="card">
     <div style="padding:14px;border-bottom:1px solid var(--bdr)">
-      <div class="sec-title" style="margin:0"><span class="sec-title-left">📋 Daftar Belanja</span></div>
+      <div class="sec-title" style="margin:0 0 8px"><span class="sec-title-left">📋 Daftar Belanja (sesi aktif)</span></div>
+      <div class="sum-row"><span style="color:var(--mt)">Total item</span><span id="s-count">0</span></div>
+      <div class="sum-row"><span style="color:var(--mt)">Total barang</span><span id="s-qty">0</span></div>
+      <div class="sum-row sum-total"><span>Total Belanja</span><span id="s-total">Rp 0</span></div>
+      <div id="s-nota-row" class="sum-row" style="display:none"><span style="color:var(--mt)">Total nota</span><span id="s-nota">Rp 0</span></div>
+      <div id="s-diff-row" class="sum-row" style="display:none"><span style="color:var(--mt)">Selisih</span><span id="s-diff"></span></div>
+      <div id="s-sisa-row" class="sum-row" style="display:none"><span style="color:var(--mt)">Sisa anggaran</span><span id="s-sisa"></span></div>
     </div>
     <div id="check-list"><div class="empty"><div class="empty-ico">📋</div>Belum ada barang</div></div>
   </div>
@@ -443,6 +497,12 @@ input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(29,158,
 <!-- ===== PAGE: SETTINGS ===== -->
 <div class="page" id="page-settings">
 
+  <div class="card card-pad">
+    <div class="sec-title"><span class="sec-title-left">🎨 Tampilan</span></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--tx)"><input type="checkbox" id="pc-toggle" style="width:auto" onchange="setPc(this.checked)"> Gunakan tampilan baru "Playful Corporate"</label>
+    <div class="setting-sub" style="font-size:12px;color:var(--mt);margin-top:6px">Matikan untuk kembali ke tampilan lama.</div>
+  </div>
+
   <div class="card card-pad" id="kk-card"></div>
 
   <!-- Anggota Keluarga -->
@@ -524,6 +584,21 @@ input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(29,158,
       <button class="btn sec" onclick="closeHModal()" style="flex:1">Tutup</button>
       <button class="btn dan" style="flex:1" id="hm-del-btn">Hapus Sesi</button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL PILIH RIWAYAT UNTUK RINGKASAN -->
+<div class="modal-bg" id="sum-modal" style="display:none" onclick="closeSumModal(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Pilih data riwayat</div>
+    <div class="sec-title" id="sum-modal-info" style="margin-bottom:8px"></div>
+    <div id="sum-modal-body" style="max-height:48vh;overflow-y:auto"></div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn sec" onclick="sumAll(true)" style="flex:1">Pilih semua</button>
+      <button class="btn sec" onclick="sumAll(false)" style="flex:1">Kosongkan</button>
+    </div>
+    <button class="btn pri" onclick="closeSumModal()" style="margin-top:8px;width:100%">Lihat ringkasan</button>
   </div>
 </div>
 
@@ -636,7 +711,7 @@ const DEFAULT_MEMBERS = [
 const FAMILY = {id:'keluarga', emoji:'👨‍👩‍👧‍👦', name:'Keluarga'};
 
 function loadCats()    { return JSON.parse(localStorage.getItem('bl_cats')    || 'null') || DEFAULT_CATS.slice(); }
-function saveCats(c)   { localStorage.setItem('bl_cats', JSON.stringify(c)); }
+function saveCats(c)   { localStorage.setItem('bl_cats', JSON.stringify(c)); try{ if(typeof kkQueue==='function') kkQueue(); }catch(e){} }
 function loadMembers() { return JSON.parse(localStorage.getItem('bl_members') || 'null') || DEFAULT_MEMBERS.slice(); }
 function saveMembers(m){ localStorage.setItem('bl_members', JSON.stringify(m)); }
 
@@ -687,7 +762,15 @@ let selCat='', selFor='keluarga';
 let editSelCat='', editSelFor='keluarga';
 
 const PEOPLE_EMOJIS = ['👨','👩','🧒','👶','👴','👵','🧑','👦','👧','🧔','👱','🧓'];
-const CAT_EMOJIS    = ['🍚','🥤','🧴','🍳','🌶️','🍪','🍼','💊','📦','🧺','🏠','🌿','🎒','🧸','✏️','🔧','💡','🎮','🛁','🧹'];
+const CAT_EMOJIS    = ['🍚','🥤','🧴','🍳','🌶️','🍪','🍼','💊','📦','🧺','🏠','🌿','🎒','🧸','✏️','🔧','💡','🎮','🛁','🧹',
+  '🍞','🥖','🥚','🧀','🥩','🍗','🐟','🦐','🥬','🥕','🍅','🥔','🧅','🍎','🍌','🍇','🍊','🍉','🥭','🍓','🥥','🍯','🧂','🍜','🍝','🍕','🍔','🍟','🍰','🍫','🍬','🍿','🍦',
+  '☕','🍵','🥛','💧','🧃','🍷','🥫','🛢️',
+  '🧼','🧽','🧻','🧯','🔦','🔋','🔌','🛠️','🧰','🔨','🔑','🪑','🛏️','🛋️','🚿','🚽','🧷','🧵','🧶','📺','🧊','🕯️',
+  '👶','📚','📓','🎨','⚽','🎁','🎈','🎂','🎉','🪁','🧩','🎹',
+  '💄','🪒','💅','🩹','🌡️','😷','🧖','💉','🩺','🦷','👓',
+  '👕','👗','👟','👜','🧢','🧦','🩳','🧥',
+  '⛽','🚗','🛵','🚌','🚲','📱','💻','🖨️','📮','📌','🔖','💳',
+  '🐱','🐶','🐦','🐠','🌱','🌻','🌳','🌷','☂️','🏥','🕌','⛪','🧳','✈️'];
 
 function buildCatChips(cid, val, fn){
   const w=document.getElementById(cid); if(!w) return;
@@ -1229,7 +1312,7 @@ function renderChecklist(){
     document.getElementById('s-sisa').innerHTML=(sisa>=0?fmt(sisa):'−'+fmt(-sisa))+` <span class="badge ${cls}">${lbl[cls]}</span>`;
   } else document.getElementById('s-sisa-row').style.display='none';
 
-  renderMemberSummary(); renderCatSummary();
+  renderHistSummary();
 
   const list=document.getElementById('check-list');
   if(!items.length){list.innerHTML='<div class="empty"><div class="empty-ico">📋</div>Belum ada barang</div>';return;}
@@ -1254,30 +1337,78 @@ function renderChecklist(){
   }).join('');
 }
 
-function renderMemberSummary(){
-  const sec=document.getElementById('member-sum-section'); if(!items.length){sec.style.display='none';return;}
-  const rows=[FAMILY,...members].map(m=>{
-    const mi=items.filter(it=>m.id==='keluarga'?(!it.forMember||it.forMember==='keluarga'):it.forMember===m.id);
-    if(!mi.length) return '';
-    return `<div class="sum-row"><span style="color:var(--mt)">${m.emoji} ${esc(m.name)}</span><span>${fmt(mi.reduce((s,it)=>s+it.price*it.qty,0))} · ${mi.length} item</span></div>`;
-  }).filter(Boolean);
-  if(!rows.length){sec.style.display='none';return;}
-  sec.style.display='block';
-  sec.innerHTML=`<div class="sum-strip"><div class="sec-title" style="margin-bottom:8px"><span class="sec-title-left">👨‍👩‍👧 Belanja per anggota</span></div>${rows.join('')}</div>`;
+/* ============================================================ RINGKASAN BERDASARKAN RIWAYAT ============================================================
+   Pilih riwayat dulu -> ringkasan muncul. Bisa ditelusuri: Anggota > Kategori > Barang (atau Kategori > Barang) dengan breadcrumb. */
+let sumSel=new Set((()=>{try{return JSON.parse(sessionStorage.getItem('bl_sum_sel')||'[]')}catch{return[]}})()), sumPath=[];
+const sumSaveSel=()=>{try{sessionStorage.setItem('bl_sum_sel',JSON.stringify([...sumSel]))}catch{}};
+const sumMemKey=it=>it.forMember||'keluarga', sumCatKey=it=>it.cat||'';
+const sumAmt=a=>a.reduce((t,it)=>t+it.price*it.qty,0);
+function sumItemsSel(){const a=[];history.forEach(h=>{if(sumSel.has(String(h.id)))(h.items||[]).forEach(it=>a.push(it))});return a}
+function sumMemObj(id){return id==='keluarga'?FAMILY:members.find(m=>m.id===id)}
+function sumNm(p){
+  if(p.t==='m'){const m=sumMemObj(p.id);return m?m.emoji+' '+m.name:'👤 Anggota'}
+  if(p.t==='c'){const c=cats.find(x=>x.id===p.id);return p.id?(c?c.emoji+' '+c.name:'🏷️ Kategori'):'📦 Tanpa kategori'}
+  return '🛒 Semua barang';
 }
-
-function renderCatSummary(){
-  const sec=document.getElementById('cat-sum-section'); if(!items.length){sec.style.display='none';return;}
-  const rows=cats.map(c=>{
-    const ci=items.filter(it=>it.cat===c.id); if(!ci.length) return '';
-    return `<div class="sum-row"><span style="color:var(--mt)">${c.emoji} ${esc(c.name)}</span><span>${fmt(ci.reduce((s,it)=>s+it.price*it.qty,0))} · ${ci.length} item</span></div>`;
-  }).filter(Boolean);
-  const uncat=items.filter(it=>!it.cat);
-  if(uncat.length) rows.push(`<div class="sum-row"><span style="color:var(--mt)">📦 Tanpa kategori</span><span>${fmt(uncat.reduce((s,it)=>s+it.price*it.qty,0))} · ${uncat.length} item</span></div>`);
-  if(!rows.length){sec.style.display='none';return;}
-  sec.style.display='block';
-  sec.innerHTML=`<div class="sum-strip"><div class="sec-title" style="margin-bottom:8px"><span class="sec-title-left">🏷️ Belanja per kategori</span></div>${rows.join('')}</div>`;
+function sumGo(n){sumPath=sumPath.slice(0,n);renderHistSummary()}
+function sumPush(t,id){sumPath.push({t,id});renderHistSummary()}
+function sumFilter(its){let a=its;sumPath.forEach(p=>{if(p.t==='m')a=a.filter(it=>sumMemKey(it)===p.id);else if(p.t==='c')a=a.filter(it=>sumCatKey(it)===p.id)});return a}
+function sumCrumb(){
+  const parts=[`<span class="crumb ${sumPath.length?'':'cur'}" onclick="sumGo(0)">📊 Ringkasan</span>`];
+  sumPath.forEach((p,i)=>parts.push(`<span class="crumb-sep">›</span><span class="crumb ${i===sumPath.length-1?'cur':''}" onclick="sumGo(${i+1})">${esc(sumNm(p))}</span>`));
+  return `<div class="crumbs">${parts.join('')}</div>`;
 }
+function sumRows(map,kind){ // map: key -> {amt,n}
+  return [...map.entries()].sort((a,b)=>b[1].amt-a[1].amt).map(([k,v])=>{
+    const nm=sumNm({t:kind,id:k});
+    return `<div class="sum-row clk" onclick="sumPush('${kind}','${k}')"><span style="color:var(--tx)">${esc(nm)}</span><span>${fmt(v.amt)} · ${v.n} item ›</span></div>`;
+  }).join('');
+}
+function sumGroup(its,keyFn){const m=new Map();its.forEach(it=>{const k=keyFn(it),g=m.get(k)||{amt:0,n:0};g.amt+=it.price*it.qty;g.n++;m.set(k,g)});return m}
+function sumItemList(its){
+  const g=new Map();its.forEach(it=>{const k=(it.name||'').trim().toLowerCase(),x=g.get(k)||{name:it.name,qty:0,amt:0,cats:new Set(),mem:new Set()};x.qty+=it.qty;x.amt+=it.price*it.qty;x.cats.add(sumCatKey(it));x.mem.add(sumMemKey(it));g.set(k,x)});
+  const showMem=sumPath[0]&&sumPath[0].t==='c';
+  return [...g.values()].sort((a,b)=>b.amt-a.amt).map(x=>{
+    const tag=showMem?[...x.mem].map(id=>{const m=sumMemObj(id);return m?m.emoji:''}).join(''):'';
+    return `<div class="sum-row"><span style="color:var(--tx);min-width:0">${esc(x.name)} <small style="color:var(--mt)">${x.qty} pcs ${tag}</small></span><span>${fmt(x.amt)}</span></div>`;
+  }).join('')||'<div class="empty">Tidak ada barang</div>';
+}
+function renderHistSummary(){
+  const el=document.getElementById('rs-hist'); if(!el) return;
+  const valid=new Set(history.map(h=>String(h.id))); [...sumSel].forEach(k=>{if(!valid.has(k))sumSel.delete(k)});
+  const sel=history.filter(h=>sumSel.has(String(h.id)));
+  let html=`<div class="sum-strip"><div class="sec-title" style="margin-bottom:8px"><span class="sec-title-left">📊 Ringkasan Riwayat</span><button class="btn sm sec" onclick="openSumModal()">${sel.length?'Ganti pilihan':'Pilih riwayat'}</button></div>`;
+  if(!history.length){el.innerHTML=html+`<div class="empty"><div class="empty-ico">🕓</div>Belum ada riwayat. Simpan belanja ke riwayat dulu.</div></div>`;return}
+  if(!sel.length){sumPath=[];el.innerHTML=html+`<div class="empty"><div class="empty-ico">🕓</div>Pilih data riwayat dulu untuk melihat ringkasan</div><button class="btn pri" style="width:100%" onclick="openSumModal()">Pilih riwayat</button></div>`;return}
+  const all=sumItemsSel(), tot=sumAmt(all), nota=all.reduce((t,it)=>t+(it.nota||it.price)*it.qty,0), hasDiff=all.some(it=>it.nota&&it.nota!==it.price);
+  html+=`<div class="setting-sub" style="margin-bottom:8px;color:var(--mt);font-size:12px">${sel.length} riwayat dipilih${sel.length===1?' · '+esc(sel[0].date):''}</div>
+    <div class="sum-row"><span style="color:var(--mt)">Total item</span><span>${all.length}</span></div>
+    <div class="sum-row"><span style="color:var(--mt)">Total barang</span><span>${all.reduce((t,it)=>t+it.qty,0)}</span></div>
+    <div class="sum-row sum-total"><span>Total Belanja</span><span>${fmt(tot)}</span></div>
+    ${hasDiff?`<div class="sum-row"><span style="color:var(--mt)">Total nota</span><span>${fmt(nota)}</span></div><div class="sum-row"><span style="color:var(--mt)">Selisih</span><span style="color:${nota-tot>0?'var(--rd)':'var(--gd)'}">${nota-tot>0?'+':''}${fmt(nota-tot)}</span></div>`:''}</div>`;
+  const last=sumPath[sumPath.length-1];
+  if(!last){
+    html+=`<div class="sum-strip"><div class="sec-title" style="margin-bottom:6px"><span class="sec-title-left">👨‍👩‍👧 Belanja per anggota</span><span style="font-weight:400">ketuk untuk rincian</span></div>${sumRows(sumGroup(all,sumMemKey),'m')}</div>
+      <div class="sum-strip"><div class="sec-title" style="margin-bottom:6px"><span class="sec-title-left">🏷️ Belanja per kategori</span><span style="font-weight:400">ketuk untuk rincian</span></div>${sumRows(sumGroup(all,sumCatKey),'c')}</div>`;
+  } else {
+    const its=sumFilter(all), isList=last.t==='all'||(last.t==='c'&&true);
+    html+=`<div class="sum-strip">${sumCrumb()}<div class="sum-row sum-total"><span>${esc(sumNm(last))}</span><span>${fmt(sumAmt(its))}</span></div><div class="sum-row"><span style="color:var(--mt)">Jumlah item</span><span>${its.length}</span></div>`;
+    if(last.t==='m'){
+      html+=`<div class="sec-title" style="margin:10px 0 4px"><span class="sec-title-left">Per kategori</span></div>${sumRows(sumGroup(its,sumCatKey),'c')}<div class="sum-row clk" onclick="sumPush('all','')"><span style="color:var(--g);font-weight:600">🛒 Lihat semua barang</span><span>›</span></div>`;
+    } else html+=`<div class="sec-title" style="margin:10px 0 4px"><span class="sec-title-left">Barang</span></div>${sumItemList(its)}`;
+    html+='</div>';
+  }
+  el.innerHTML=html;
+}
+function openSumModal(){
+  const b=document.getElementById('sum-modal-body');
+  b.innerHTML=history.length?history.map(h=>`<label class="sum-pick"><input type="checkbox" ${sumSel.has(String(h.id))?'checked':''} onchange="sumTog('${h.id}',this.checked)"><div><b>${esc(h.date)}</b><small>${h.items.length} produk · ${fmt(h.total)}</small></div></label>`).join(''):'<div class="empty"><div class="empty-ico">🕓</div>Belum ada riwayat</div>';
+  sumInfo(); document.getElementById('sum-modal').style.display='flex';
+}
+function sumInfo(){document.getElementById('sum-modal-info').textContent=sumSel.size+' dari '+history.length+' riwayat dipilih'}
+function sumTog(id,on){on?sumSel.add(String(id)):sumSel.delete(String(id));sumPath=[];sumSaveSel();sumInfo()}
+function sumAll(on){sumSel=new Set(on?history.map(h=>String(h.id)):[]);sumPath=[];sumSaveSel();document.querySelectorAll('#sum-modal-body input').forEach(i=>i.checked=on);sumInfo()}
+function closeSumModal(e){if(e&&e.target!==document.getElementById('sum-modal'))return;document.getElementById('sum-modal').style.display='none';renderHistSummary()}
 
 /* ============================================================ EDIT MODAL ============================================================ */
 function openEdit(i,hIdx){
@@ -1927,12 +2058,18 @@ async function kkSync(manual){
   if(!manual&&localStorage.getItem('bl_kk_auto')==='0')return;
   const d0=kkDbs.find(x=>x.fid==kkFid());if(d0&&d0.role=='viewer'){if(manual)toast('Peran viewer tidak bisa mengirim data');return}
   kkBusy=true;const sent=kkSent();let n=0;
+  try{await kkSyncCats(manual)}catch(e){console.warn(e)}
   try{for(const h of history){if(!h.items||!h.items.length)continue;const hs=kkHash(h);if(sent[h.id]===hs)continue;
       await kkDb.collection('families').doc(kkFid()).collection('belanja').doc(String(h.id)).set({...kkDoc(h),st:firebase.firestore.FieldValue.serverTimestamp()});
       sent[h.id]=hs;n++;localStorage.setItem(kkSentKey(),JSON.stringify(sent))}
-    if(manual)toast(n?'✅ '+n+' belanja dikirim ke Keuangan':'Semua riwayat sudah terkirim')}
+    if(manual)toast(n?'✅ '+n+' belanja dikirim ke Keuangan':'Semua riwayat dan kategori sudah terkirim')}
   catch(e){console.warn(e);if(manual)toast('Gagal kirim: '+(e.code||e.message))}
   kkBusy=false;kkRender()}
+function kkCatsHash(){const s=JSON.stringify(cats.map(c=>[c.id,c.name,c.emoji]));let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return(x>>>0).toString(36)}
+/* Daftar kategori dikirim sendiri (dokumen _kategori) agar kategori baru langsung muncul di Keuangan tanpa harus menyimpan belanjaan. */
+async function kkSyncCats(force){const k='bl_kk_cats_'+kkFid(),h=kkCatsHash();if(!force&&localStorage.getItem(k)===h)return;
+  await kkDb.collection('families').doc(kkFid()).collection('belanja').doc('_kategori').set({id:'_kategori',cats:cats.map(c=>({id:String(c.id),name:c.name,emoji:c.emoji||''})),ts:Date.now(),st:firebase.firestore.FieldValue.serverTimestamp()});
+  localStorage.setItem(k,h)}
 async function kkLogin(){kkInit();if(!kkAuth)return toast('Butuh internet untuk masuk');const pr=new firebase.auth.GoogleAuthProvider();
   try{await kkAuth.signInWithPopup(pr)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))return kkAuth.signInWithRedirect(pr);if(!/popup-closed|cancelled/.test(e.code||''))toast('Gagal masuk: '+(e.code||e.message))}}
 function kkRender(){const el=document.getElementById('kk-card');if(!el)return;
@@ -1969,6 +2106,12 @@ addEventListener('online',()=>{kkInit();kkQueue()});
     armed=1;toast('Tekan back sekali lagi untuk keluar');hold();setTimeout(()=>{armed=0;},2500);
   });
 })();
+
+/* ===== TAMPILAN: Playful Corporate (bisa dimatikan di Setelan) ===== */
+function applyPc(){document.body.classList.toggle('pc',localStorage.getItem('bl_pc')!=='0');const t=document.getElementById('pc-toggle');if(t)t.checked=document.body.classList.contains('pc')}
+function setPc(on){localStorage.setItem('bl_pc',on?'1':'0');applyPc()}
+function pcStatus(){const e=document.getElementById('pc-st');if(e)e.textContent=navigator.onLine?'● Online':'● Offline'}
+addEventListener('online',pcStatus);addEventListener('offline',pcStatus);applyPc();pcStatus();
 </script>
 
 </body>
