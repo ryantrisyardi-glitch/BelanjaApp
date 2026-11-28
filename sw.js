@@ -1,4 +1,4 @@
-const CACHE = 'belanja-v10';
+const CACHE = 'belanja-v11';
 
 // Deteksi base path otomatis dari lokasi sw.js
 const BASE = self.location.pathname.replace('/sw.js', '');
