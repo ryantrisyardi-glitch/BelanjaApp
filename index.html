@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<meta name="theme-color" content="#1D9E75"/>
+<meta name="theme-color" content="#7541C8"/>
+<script>window.deferredPrompt=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.deferredPrompt=e;});</script>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Belanja"/>
 <link rel="manifest" href="manifest.json"/>
-<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<link rel="icon" type="image/png" href="icon-192.png"/>
 <title>Tracker Belanja</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -276,9 +278,9 @@ body.pc input[type=text],body.pc input[type=number],body.pc select{border-radius
   <!-- Install banner (hidden by default, shown by JS) -->
   <div class="install-bar" id="install-bar" style="display:none">
     <span style="font-size:24px">📲</span>
-    <p>Tambahkan ke Homescreen agar bisa dipakai seperti aplikasi & bisa offline!</p>
-    <button class="btn pri sm" onclick="triggerInstall()">Install</button>
-    <button class="btn xs" onclick="document.getElementById('install-bar').style.display='none'">✕</button>
+    <p id="install-txt">Tambahkan ke Homescreen agar bisa dipakai seperti aplikasi & bisa offline!</p>
+    <button class="btn pri sm" id="install-btn" onclick="triggerInstall()">Install</button>
+    <button class="btn xs" onclick="pwaSnooze()">✕</button>
   </div>
 
   <!-- Anggaran -->
@@ -497,6 +499,12 @@ body.pc input[type=text],body.pc input[type=number],body.pc select{border-radius
 <!-- ===== PAGE: SETTINGS ===== -->
 <div class="page" id="page-settings">
 
+  <div class="card card-pad" id="pwa-card">
+    <div class="sec-title"><span class="sec-title-left">📲 Pasang Aplikasi</span></div>
+    <div class="setting-sub" style="font-size:12px;color:var(--mt);margin-bottom:10px">Pasang di layar utama agar cepat dibuka dan bisa offline.</div>
+    <button class="btn pri" style="width:100%" onclick="triggerInstall()">Pasang sekarang</button>
+  </div>
+
   <div class="card card-pad">
     <div class="sec-title"><span class="sec-title-left">🎨 Tampilan</span></div>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--tx)"><input type="checkbox" id="pc-toggle" style="width:auto" onchange="setPc(this.checked)"> Gunakan tampilan baru "Playful Corporate"</label>
@@ -584,6 +592,16 @@ body.pc input[type=text],body.pc input[type=number],body.pc select{border-radius
       <button class="btn sec" onclick="closeHModal()" style="flex:1">Tutup</button>
       <button class="btn dan" style="flex:1" id="hm-del-btn">Hapus Sesi</button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL PANDUAN PASANG APLIKASI -->
+<div class="modal-bg" id="pwa-modal" style="display:none" onclick="if(event.target===this)closePwaModal()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📲 Cara Pasang Aplikasi</div>
+    <div id="pwa-body" style="max-height:62vh;overflow-y:auto"></div>
+    <button class="btn pri" onclick="closePwaModal()" style="margin-top:12px;width:100%">Mengerti</button>
   </div>
 </div>
 
@@ -1983,22 +2001,73 @@ function importData(evt){
 }
 
 /* ============================================================ PWA INSTALL ============================================================ */
-let deferredPrompt=null;
+
+/* ===== PWA: deteksi browser, panduan pasang, dan diagnosa ===== */
+const PWA_ENV = (() => {
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /android/i.test(ua), samsung = /SamsungBrowser/i.test(ua);
+  const inapp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat|Twitter|GSA\//i.test(ua) || (android && /; wv\)/.test(ua));
+  const firefox = /Firefox|FxiOS/i.test(ua), edge = /EdgA|EdgiOS/i.test(ua), opera = /OPR\/|OPiOS/i.test(ua);
+  const chrome = !samsung && !inapp && !firefox && !edge && !opera && /Chrome\/|CriOS/.test(ua);
+  return { ios, android, samsung, inapp, firefox, edge, opera, chrome, name: samsung ? 'Samsung Internet' : inapp ? 'Browser dalam aplikasi' : edge ? 'Edge' : opera ? 'Opera' : firefox ? 'Firefox' : chrome ? 'Chrome' : 'Browser' };
+})();
+const pwaIsStandalone = () => matchMedia('(display-mode:standalone)').matches || !!navigator.standalone;
+function pwaCopyLink() { const u = location.origin + location.pathname; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Tautan disalin. Tempel di Chrome / Samsung Internet'), () => { prompt('Salin tautan ini lalu buka di Chrome:', u) }) }
+function pwaOpenChrome() { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end' }
+function pwaGuideBody() {
+  const E = PWA_ENV, box = (t, items) => `<div style="border:1px solid var(--bd,var(--bdr));border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.6"><b style="display:block;margin-bottom:8px">${t}</b><ol style="margin:0;padding-left:20px;font-size:13.5px">${items.map(i => '<li>' + i + '</li>').join('')}</ol></div>`;
+  let h = `<p style="font-size:13.5px;margin:0 0 12px;opacity:.8">Browser terdeteksi: <b>${E.name}</b></p>`;
+  if (E.inapp) h += box('⚠️ Anda membuka dari dalam aplikasi lain (WhatsApp, Facebook, Instagram, dll)', ['Aplikasi tidak bisa dipasang dari sini. Ketuk menu <b>⋮</b> atau <b>…</b> di pojok atas.', 'Pilih <b>Buka di browser</b> / <b>Open in Chrome</b>.', 'Atau pakai tombol di bawah, lalu ikuti langkah pasang.']) + `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn sec" style="flex:1" onclick="pwaCopyLink()">📋 Salin tautan</button>${E.android ? '<button class="btn sec" style="flex:1" onclick="pwaOpenChrome()">🌐 Buka di Chrome</button>' : ''}</div>`;
+  if (E.ios) h += box('📱 iPhone / iPad (Safari)', ['Buka situs ini di <b>Safari</b>.', 'Ketuk tombol <b>Bagikan</b> di bilah bawah.', 'Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.']);
+  else if (E.samsung) h += box('📱 Samsung Internet', ['Ketuk ikon <b>menu ☰</b> (garis tiga) di pojok kanan bawah.', 'Pilih <b>Tambah halaman ke</b> (Add page to), lalu <b>Layar utama</b> (Home screen).', 'Jika di bilah alamat ada ikon <b>Instal</b> / 📲, ketuk ikon itu lalu <b>Instal</b>.']);
+  else if (!E.inapp) h += box('📱 Chrome (Android)', ['Ketuk menu <b>⋮</b> di pojok kanan atas.', 'Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.', 'Ketuk <b>Instal</b>. Ikon aplikasi muncul di layar utama.']);
+  h += box('Kalau menu pasang tidak ada', ['Pastikan internet aktif, lalu <b>muat ulang</b> halaman dan tunggu sekitar 10 detik.', 'Tutup tab lain dari situs ini, lalu coba menu lagi.', 'Coba juga browser lain: Chrome atau Samsung Internet.', 'Tekan <b>Cek kelayakan pasang</b> di bawah untuk melihat penyebabnya.']);
+  h += `<button class="btn sec" style="width:100%" onclick="pwaDiag(document.getElementById('pwa-diag'))">🔍 Cek kelayakan pasang</button><div id="pwa-diag" style="margin-top:10px"></div>`;
+  return h;
+}
+async function pwaDiag(el) {
+  if (!el) return; const rows = [], E = PWA_ENV, add = (ok, t, d) => rows.push(`<div style="display:flex;gap:8px;margin:6px 0;font-size:13px"><span>${ok === true ? '✅' : ok === false ? '❌' : '⚠️'}</span><span><b>${t}</b>${d ? '<br><span style="opacity:.75">' + d + '</span>' : ''}</span></div>`);
+  el.innerHTML = '<p style="font-size:13px">Memeriksa…</p>';
+  add(true, 'Browser', E.name);
+  add(window.isSecureContext, 'Alamat aman (HTTPS)', location.origin);
+  add(!E.inapp, 'Dibuka di browser biasa', E.inapp ? 'Dibuka dari dalam aplikasi lain. Buka di Chrome atau Samsung Internet.' : '');
+  add(pwaIsStandalone() ? null : true, 'Belum terpasang', pwaIsStandalone() ? 'Aplikasi ini sudah berjalan sebagai aplikasi terpasang.' : '');
+  try { const reg = await navigator.serviceWorker.getRegistration(); add(!!(reg && (reg.active || reg.installing || reg.waiting)), 'Service worker (mode offline)', reg ? 'terdaftar' : 'belum terdaftar. Muat ulang halaman.') } catch (e) { add(false, 'Service worker', 'tidak didukung browser ini') }
+  let man = null, mlink = document.querySelector('link[rel=manifest]');
+  try { const r = await fetch(mlink.href, { cache: 'no-store' }); man = await r.json(); add(r.ok && !!man.name && !!man.start_url && /standalone|fullscreen|minimal-ui/.test(man.display || ''), 'Manifest', (man.name || '?') + ' · display ' + man.display + ' · start_url ' + man.start_url) } catch (e) { add(false, 'Manifest', 'gagal dimuat: ' + e.message) }
+  if (man && man.icons) for (const ic of man.icons) {
+    try {
+      const r = await fetch(new URL(ic.src, mlink.href), { cache: 'no-store' }), b = await r.blob(), kb = Math.round(b.size / 1024);
+      const dim = await new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth + 'x' + im.naturalHeight); im.onerror = () => res('?'); im.src = URL.createObjectURL(b) });
+      const okDim = ic.sizes === 'any' || dim === ic.sizes;
+      add(r.ok && okDim && kb < 1024, 'Ikon ' + ic.src + ' (' + (ic.purpose || 'any') + ')', dim + ' · ' + kb + ' KB' + (okDim ? '' : ' (ukuran asli tidak sama dengan ' + ic.sizes + ')') + (kb >= 1024 ? ' (terlalu besar)' : ''))
+    } catch (e) { add(false, 'Ikon ' + ic.src, 'gagal dimuat') }
+  }
+  add(window.deferredPrompt ? true : null, 'Izin pasang dari browser', window.deferredPrompt ? 'Siap. Tombol Pasang akan membuka dialog pemasangan.' : 'Belum diterima browser. Pakai menu ⋮ → Instal aplikasi, atau muat ulang halaman.');
+  el.innerHTML = rows.join('');
+}
+
+function showInstallBar(txt,btn){ if(pwaIsStandalone()||(+localStorage.getItem('bl_inst_no')||0)>Date.now())return; const bar=document.getElementById('install-bar'); if(txt)document.getElementById('install-txt').textContent=txt; if(btn)document.getElementById('install-btn').textContent=btn; bar.style.display='flex'; }
+function pwaSnooze(){ localStorage.setItem('bl_inst_no',Date.now()+2*864e5); document.getElementById('install-bar').style.display='none'; }
 window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault(); deferredPrompt=e;
-  document.getElementById('install-bar').style.display='flex';
+  e.preventDefault(); window.deferredPrompt=e;
+  showInstallBar('Tambahkan ke Homescreen agar bisa dipakai seperti aplikasi & bisa offline!','Install');
 });
 window.addEventListener('appinstalled',()=>{
-  document.getElementById('install-bar').style.display='none';
+  window.deferredPrompt=null; document.getElementById('install-bar').style.display='none';
   toast('🎉 Aplikasi berhasil diinstall!',3000);
 });
+function openPwaModal(){ document.getElementById('pwa-body').innerHTML=pwaGuideBody(); document.getElementById('pwa-modal').style.display='flex'; }
+function closePwaModal(){ document.getElementById('pwa-modal').style.display='none'; }
 function triggerInstall(){
-  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')document.getElementById('install-bar').style.display='none';deferredPrompt=null;});}
-  else{
-    // iOS instructions
-    toast('Di Safari: ketuk tombol Share → "Add to Home Screen"',4000);
-  }
+  if(pwaIsStandalone()){toast('Aplikasi sudah terpasang di perangkat Anda');return;}
+  const dp=window.deferredPrompt;
+  if(dp){ try{ dp.prompt(); dp.userChoice.then(r=>{if(r.outcome==='accepted'){document.getElementById('install-bar').style.display='none';window.deferredPrompt=null;}}); return; }catch(e){} }
+  openPwaModal();
 }
+if(window.deferredPrompt)showInstallBar('Tambahkan ke Homescreen agar bisa dipakai seperti aplikasi & bisa offline!','Install');
+/* Jika browser tidak mengirim izin pasang otomatis (mis. Samsung Internet, atau dibuka dari aplikasi lain), tampilkan panduan manual. */
+setTimeout(()=>{ if(!window.deferredPrompt&&!pwaIsStandalone()){ if(PWA_ENV.inapp) showInstallBar('Buka di Chrome atau Samsung Internet agar aplikasi bisa dipasang.','Caranya'); else showInstallBar('Pasang aplikasi agar cepat dibuka & bisa offline.','Caranya'); } },9000);
+if(pwaIsStandalone()){ const c=document.getElementById('pwa-card'); if(c)c.style.display='none'; }
 
 /* ============================================================ SERVICE WORKER ============================================================ */
 if('serviceWorker' in navigator){
@@ -2108,7 +2177,7 @@ addEventListener('online',()=>{kkInit();kkQueue()});
 })();
 
 /* ===== TAMPILAN: Playful Corporate (bisa dimatikan di Setelan) ===== */
-function applyPc(){document.body.classList.toggle('pc',localStorage.getItem('bl_pc')!=='0');const t=document.getElementById('pc-toggle');if(t)t.checked=document.body.classList.contains('pc')}
+function applyPc(){document.body.classList.toggle('pc',localStorage.getItem('bl_pc')!=='0');{const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=localStorage.getItem('bl_pc')!=='0'?'#7541C8':'#1D9E75'}const t=document.getElementById('pc-toggle');if(t)t.checked=document.body.classList.contains('pc')}
 function setPc(on){localStorage.setItem('bl_pc',on?'1':'0');applyPc()}
 function pcStatus(){const e=document.getElementById('pc-st');if(e)e.textContent=navigator.onLine?'● Online':'● Offline'}
 addEventListener('online',pcStatus);addEventListener('offline',pcStatus);applyPc();pcStatus();
